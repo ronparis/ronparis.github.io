@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ron Paris — Soul</title>
+<meta name="claude:search" content="A glittering, sequin-toned website for veteran soul singer Ron Paris, telling his story across soul, gospel and activism. Sections for a three-thread story, photo gallery, interviews and archival material. Dark plum with gold, magenta and teal shimmer. Also: artist biography site, musician portfolio, soul music tribute page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Hanken+Grotesk:wght@300;400;600&display=swap">
+<style>
+:root{
+  --bg:#14061f; --bg2:#1f0a30; --ink:#f7eefc; --mute:#b9a3c9;
+  --gold:#f4c95d; --pink:#ff4fa3; --teal:#39e0d0; --violet:#9b6bff;
+  --line:rgba(244,201,93,.35); --card:rgba(255,255,255,.05);
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    --bg:#fff6e8; --bg2:#ffe9f3; --ink:#2a0c3d; --mute:#6d4a82;
+    --gold:#b8800a; --pink:#d4177a; --teal:#0a9d91; --violet:#6a3fd6;
+    --line:rgba(106,63,214,.35); --card:rgba(42,12,61,.05); color-scheme:light;
+  }
+}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden;
+ background-image:radial-gradient(circle at 20% 0%,color-mix(in srgb,var(--pink) 22%,transparent),transparent 45%),radial-gradient(circle at 90% 30%,color-mix(in srgb,var(--teal) 16%,transparent),transparent 40%)}
+.sequin{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+ background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.55) 0 1px,transparent 2px),radial-gradient(circle at 25% 25%,var(--gold) 0 1px,transparent 2px);
+ background-size:22px 22px,22px 22px;background-position:0 0,11px 11px;
+ -webkit-mask-image:linear-gradient(115deg,transparent 30%,#000 50%,transparent 70%);mask-image:linear-gradient(115deg,transparent 30%,#000 50%,transparent 70%);
+ -webkit-mask-size:250% 100%;mask-size:250% 100%;animation:sweep 7s linear infinite}
+@keyframes sweep{from{-webkit-mask-position:120% 0;mask-position:120% 0}to{-webkit-mask-position:-120% 0;mask-position:-120% 0}}
+main,nav,footer{position:relative;z-index:1}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,5vw,56px);font-size:.8rem;letter-spacing:.22em;text-transform:uppercase}
+nav b{font-family:Fraunces,serif;font-style:italic;font-weight:600;letter-spacing:.02em;font-size:1.25rem;text-transform:none}
+nav div{display:flex;gap:22px}
+nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--gold)}
+@media(max-width:640px){nav div a:nth-child(n+3){display:none}}
+.shimmer{background:linear-gradient(100deg,var(--gold),var(--pink),var(--violet),var(--teal),var(--gold),var(--pink));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:flow 9s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.hero{padding:clamp(30px,7vw,90px) clamp(18px,5vw,56px) 40px;text-align:center}
+.eyebrow{font-size:.78rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-family:Fraunces,serif;font-weight:900;font-style:italic;font-size:clamp(5.5rem,26vw,20rem);line-height:.82;margin:.08em 0 .1em;letter-spacing:-.04em;font-variation-settings:"opsz" 144}
+.hero h2{font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.3rem,3.2vw,2.2rem);margin:0 auto;max-width:22ch;line-height:1.2}
+.hero h2 em{color:var(--pink)}
+.cta{display:inline-block;margin-top:30px;padding:14px 30px;border-radius:99px;color:#14061f;font-weight:600;text-decoration:none;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;background:linear-gradient(100deg,var(--gold),var(--pink));box-shadow:0 0 30px color-mix(in srgb,var(--pink) 50%,transparent)}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;margin:30px 0;background:var(--card)}
+.marquee div{display:flex;gap:46px;width:max-content;animation:m 28s linear infinite;font-family:Fraunces,serif;font-style:italic;font-size:1.6rem;white-space:nowrap}
+.marquee span:nth-child(3n+1){color:var(--gold)}.marquee span:nth-child(3n+2){color:var(--pink)}.marquee span:nth-child(3n){color:var(--teal)}
+@keyframes m{to{transform:translateX(-50%)}}
+section{padding:70px clamp(18px,5vw,56px);max-width:1200px;margin:0 auto}
+h3{font-family:Fraunces,serif;font-weight:700;font-size:clamp(2rem,5vw,3.6rem);line-height:1;margin:.1em 0 .4em;letter-spacing:-.02em}
+.lede{color:var(--mute);max-width:56ch;font-size:1.1rem}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 24px}
+.tabs button{font:inherit;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;padding:11px 22px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:linear-gradient(100deg,var(--gold),var(--pink));color:#14061f;border-color:transparent}
+.panel{display:none;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+.panel.on{display:grid}
+.panel h4{font-family:Fraunces,serif;font-style:italic;font-size:2rem;font-weight:500;margin:0 0 10px;color:var(--gold)}
+.slot{border:1.5px dashed var(--line);border-radius:18px;padding:18px;background:var(--card);color:var(--mute);font-size:.9rem}
+.slot b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.stack{display:grid;gap:14px}
+@media(max-width:760px){.panel.on{grid-template-columns:1fr}}
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:110px;gap:14px;margin-top:30px}
+.ph{position:relative;border-radius:16px;overflow:hidden;display:flex;align-items:flex-end;padding:14px;font-size:.82rem;color:#fff;border:1px solid var(--line);
+ background:linear-gradient(160deg,color-mix(in srgb,var(--c,var(--pink)) 55%,#14061f),#14061f 85%)}
+.ph::before{content:"";position:absolute;inset:0;opacity:.5;background-image:radial-gradient(circle,rgba(255,255,255,.6) 0 1px,transparent 2px);background-size:14px 14px}
+.ph span{position:relative;background:rgba(20,6,31,.7);padding:4px 10px;border-radius:99px}
+.ph:nth-child(1){grid-column:span 3;grid-row:span 3;--c:var(--pink)}
+.ph:nth-child(2){grid-column:span 3;grid-row:span 2;--c:var(--violet)}
+.ph:nth-child(3){grid-column:span 2;grid-row:span 2;--c:var(--teal)}
+.ph:nth-child(4){grid-column:span 1;grid-row:span 2;--c:var(--gold)}
+.ph:nth-child(5){grid-column:span 2;grid-row:span 2;--c:var(--violet)}
+.ph:nth-child(6){grid-column:span 4;grid-row:span 2;--c:var(--pink)}
+@media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}.ph{grid-column:span 1!important;grid-row:span 2!important}.ph:nth-child(1){grid-column:span 2!important;grid-row:span 3!important}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:30px}
+.int{border:1px solid var(--line);border-radius:22px;padding:26px;background:var(--card);backdrop-filter:blur(6px)}
+.int q{display:block;font-family:Fraunces,serif;font-style:italic;font-size:1.5rem;line-height:1.25;margin-bottom:16px;quotes:none}
+.int small{color:var(--mute);letter-spacing:.14em;text-transform:uppercase;font-size:.72rem}
+.play{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:.85rem;color:var(--teal)}
+.play i{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--teal);display:grid;place-items:center;font-style:normal;font-size:.7rem}
+.archive{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;margin-top:34px}
+.item{padding:22px 18px;min-height:190px;background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 20%,var(--bg2)),var(--bg2));border:1px solid var(--line);border-radius:6px;position:relative;transition:transform .3s}
+.item:nth-child(odd){transform:rotate(-1.6deg)}.item:nth-child(even){transform:rotate(1.4deg)}
+.item:hover{transform:rotate(0) translateY(-6px)}
+.item em{font-family:Fraunces,serif;font-size:1.25rem;display:block;margin:8px 0}
+.item small{letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-size:.68rem}
+.item p{margin:0;font-size:.85rem;color:var(--mute)}
+.big{text-align:center;padding:100px clamp(18px,5vw,56px)}
+.big p{font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.6rem,4.4vw,3.2rem);line-height:1.15;max-width:22ch;margin:0 auto}
+footer{padding:40px clamp(18px,5vw,56px) 50px;text-align:center;color:var(--mute);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--line)}
+.bio{display:grid;grid-template-columns:260px 1fr;gap:clamp(24px,5vw,60px);margin-top:34px;align-items:start}
+.facts{position:sticky;top:20px;display:grid;gap:12px}
+.facts div{border:1px solid var(--line);border-radius:16px;padding:14px 18px;background:var(--card);font-family:Fraunces,serif;font-size:1.2rem}
+.facts small{display:block;font:600 .68rem 'Hanken Grotesk',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.bio article{max-width:68ch}
+.bio h4{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:1.7rem;color:var(--gold);margin:1.8em 0 .3em}
+.bio h4:first-child{margin-top:0}
+.bio p{margin:0 0 1em;font-size:1.04rem}
+.drop::first-letter{font-family:Fraunces,serif;font-weight:900;font-style:italic;float:left;font-size:4.6rem;line-height:.8;padding:.06em .1em 0 0;background:linear-gradient(160deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bio blockquote{margin:1.6em 0;padding:6px 0 6px 22px;border-left:3px solid var(--pink);font-family:Fraunces,serif;font-style:italic;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.1}
+.bio cite{display:block;margin-top:8px;font:300 .75rem 'Hanken Grotesk',sans-serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:820px){.bio{grid-template-columns:1fr}.facts{position:static;grid-template-columns:1fr 1fr}}
+.rv{opacity:0;transform:translateY(24px);transition:.8s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="sequin" aria-hidden="true"></div>
+<nav><b>Ron Paris</b><div><a href="#bio">Bio</a><a href="#story">Story</a><a href="#gallery">Photos</a><a href="#voices">Interviews</a><a href="#archive">Archive</a></div></nav>
+<main>
+<header class="hero">
+  <div class="eyebrow">Singer · Entertainer · Witness</div>
+  <h1 class="shimmer">Soul</h1>
+  <h2>Ron Paris, in every sense of <em>the word.</em></h2>
+  <a class="cta" href="#story">Enter the story</a>
+</header>
+<div class="marquee" aria-hidden="true"><div>
+  <span>Soul</span><span>Gospel</span><span>Activism</span><span>Showmanship</span><span>Sequins</span><span>Spirit</span><span>Soul</span><span>Gospel</span><span>Activism</span><span>Showmanship</span><span>Sequins</span><span>Spirit</span>
+  <span>Soul</span><span>Gospel</span><span>Activism</span><span>Showmanship</span><span>Sequins</span><span>Spirit</span><span>Soul</span><span>Gospel</span><span>Activism</span><span>Showmanship</span><span>Sequins</span><span>Spirit</span>
+</div></div>
+
+<section id="bio" class="rv">
+  <div class="eyebrow">The biography</div>
+  <h3>Born in Chicago. <span class="shimmer">Raw soul</span> ever since.</h3>
+  <div class="bio">
+    <aside class="facts">
+      <div><small>Born</small>Chicago</div>
+      <div><small>First gospel solo</small>Age 10</div>
+      <div><small>Las Vegas</small>About twenty years</div>
+      <div><small>Santa Barbara</small>Since 1997</div>
+      <div><small>Album</small>Soul Mate, 2006</div>
+      <div><small>Honor</small>Profant Foundation Award for vocals, 2007</div>
+    </aside>
+    <article>
+      <h4>The minister’s son</h4>
+      <p class="drop">Ron Paris was born in Chicago in the early days of R&amp;B. A minister’s son, he remembers hiding under the bed at night to tune into “Jam with Sam” before his radio got confiscated for bringing him the “devil’s music.” As with many R&amp;B singers, Ron’s initial singing was in the church. He recalls singing his first gospel solo at the age of 10, and his mamma told him to “never stop singing,” probably the only piece of advice he ever took seriously. His father being an itinerant preacher, Ron sang as a young boy in many Midwestern churches on his father’s circuit. He’s been singing gospel ever since.</p>
+      <blockquote>“Never stop singing.”<cite>His mother, when he was ten</cite></blockquote>
+      <h4>Street corners to the Playboy Club</h4>
+      <p>Ultimately, the pull of that other music was too strong, and Ron began doo-wopping on street corners and singing R&amp;B any place he could. His first public performance was in the Sam and Kitty Revue at the Rena Theater with his group, The Voices. They only ever sang two songs, “Sweet Soul Music” and “When Something Is Wrong with My Baby.” His first manager, Joe Cobb, put Ron in touch with several interesting scenes. One time, performing at Bill Street (a popular club on the south side), Ron opened for The Jacksons while they were still living in Gary, Indiana, before they were The Jackson Five. He also witnessed the start of Soul Train from behind the scenes, since Cobb and Don Cornelius were partners in its conception.</p>
+      <p>Shortly after, Ron won a talent contest, “Catch a Rising Star,” and was booked by Tom Driesen and Tim Reid for a one-time shot at the Playboy Club. Later he performed at the Playboy Mansion with the group Harold Harris and Together, and recalls one night when a group of different performers spent the whole night singing Al Green’s newly released “Let’s Stay Together.”</p>
+      <h4>The Platters</h4>
+      <p>Ron’s involvement with The Platters began in the early 70s. At first he sang in a pirate Platters group that performed in Canada and Europe. He was recruited by Inez Cheathum, girlfriend of the boxer Ernie Terrell, whose friend Bill Cunningham booked pirate Platters in Canada. The Platters were extremely popular outside the US, and there were probably about five pirate groups operating at the time. Many Black musicians also preferred playing in Canada and Europe to playing in the States. Somehow Ron came to the attention of Buck Ram, manager of the official LA Platters, who telegrammed him to meet on a plane to Buffalo, New York. Ram convinced Ron to pack up his wife, kids and dog and move from Chicago to Las Vegas. Ron stayed in Vegas some twenty years, though he parted from The Platters shortly after.</p>
+      <h4>Twenty years in Vegas</h4>
+      <p>In Vegas, Ron performed as The Ron Paris Show at clubs and casinos. He opened for Red Foxx at the Hacienda, played State Street (owned by Gianni Russo) for two years, worked the Union Plaza, the Continental and the Tropicana, and was the main feature when the Maxim Hotel opened in the early 80s. He was featured on a gospel album, “First Light, featuring Ron Paris,” made guest appearances on the TV series “Vegas,” appeared on a TV special hosted by Frank Sinatra, Jr., and acted in James Baldwin’s play “Amen Corner,” directed by Walter Mason, manager of Sammy Davis Jr.</p>
+      <h4>Santa Barbara and the lecture stage</h4>
+      <p>For personal reasons, Ron moved to Santa Barbara in 1997. Since then he has performed at benefits and public events, played weekly for a year at Pascucci’s Restaurant, and begun lecturing on the early history of rhythm and blues at colleges and universities around the country. His lecture-performance, “Sweet Soul Music,” combines word, image and song to capture a crucial period in American music, popular culture and civil rights. It pays tribute to the R&amp;B pioneers who literally and figuratively made the rope disappear that used to divide white from black audiences.</p>
+      <h4>Soul Mate and “raw soul”</h4>
+      <p>In 2006 Ron released a new CD, “Soul Mate,” with 11 original songs and 3 covers that represent “raw soul,” a description of his musical style and mode of living. Songs like “Blood Line,” “Player Hater,” “Smile” and “I’ve Got Your Back” form its content. “Blood Line” depicts Ron’s original hatred toward both Black Africans and white people, the former he was “taught” to hate through school curricula and the media, the latter through growing up Black in the 40s, and how it can be resolved by understanding where each of us is coming from (“Where do you come from? / And where are you coming from?”). “I’ve Got Your Back” details Ron’s growing, though tenuous, commitment to justice, from being bullied as a child by neighbor Fat Sam, to his experiences as a bank robber, to organizing a rally in Santa Barbara against hate, triggered by the arson assault on Black optician Joseph Imafidon’s shop. Ron was especially proud of mobilizing a very diverse group of Santa Barbarans who marched in protest against all forms of intolerance.</p>
+      <p>In 2007, Ron received a Profant Foundation Award for vocals.</p>
+    </article>
+  </div>
+</section>
+
+<section id="story" class="rv">
+  <div class="eyebrow">Three threads, one voice</div>
+  <h3>A life in <span class="shimmer">soul</span></h3>
+  <p class="lede">Gospel gave him the sound. The stage gave him the spectacle. Activism gave him the reason. Pull any one thread and the others move.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-p="p1">Gospel</button>
+    <button role="tab" aria-selected="false" data-p="p2">The Stage</button>
+    <button role="tab" aria-selected="false" data-p="p3">Activism</button>
+  </div>
+  <div class="panel on" id="p1">
+    <div><h4>Where the voice began</h4><p class="lede">A minister’s son, he sang his first gospel solo at ten and sang across the Midwest on his father’s preaching circuit. He has been singing gospel ever since, including on the album “First Light, featuring Ron Paris.”</p></div>
+    <div class="stack"><div class="slot"><b>Timeline entry</b>Year · place · what happened</div><div class="slot"><b>Photo slot</b>Choir or church photograph</div></div>
+  </div>
+  <div class="panel" id="p2">
+    <div><h4>Dressed to testify</h4><p class="lede">From doo-wop on Chicago street corners and the Sam and Kitty Revue to the Playboy Club, The Platters, and two decades of casino stages in Las Vegas as The Ron Paris Show.</p></div>
+    <div class="stack"><div class="slot"><b>Timeline entry</b>Year · venue · what happened</div><div class="slot"><b>Photo slot</b>Stage or wardrobe photograph</div></div>
+  </div>
+  <div class="panel" id="p3">
+    <div><h4>Singing it forward</h4><p class="lede">Ron organized a Santa Barbara rally against hate after the arson attack on Joseph Imafidon’s shop. His lecture-performance “Sweet Soul Music” honors the pioneers who made the rope between white and black audiences disappear.</p></div>
+    <div class="stack"><div class="slot"><b>Timeline entry</b>Year · cause · what he did</div><div class="slot"><b>Photo slot</b>Rally or march photograph</div></div>
+  </div>
+</section>
+
+<section id="gallery" class="rv">
+  <div class="eyebrow">Photographs</div>
+  <h3>Caught in the <span class="shimmer">light</span></h3>
+  <div class="gallery">
+    <div class="ph"><span>Hero portrait · caption</span></div>
+    <div class="ph"><span>On stage · year</span></div>
+    <div class="ph"><span>Backstage</span></div>
+    <div class="ph"><span>Detail</span></div>
+    <div class="ph"><span>With the choir</span></div>
+    <div class="ph"><span>Wide shot · crowd</span></div>
+  </div>
+</section>
+
+<section id="voices" class="rv">
+  <div class="eyebrow">In his words</div>
+  <h3>Interviews</h3>
+  <div class="cards">
+    <div class="int"><q>“[Pull-quote about soul goes here.]”</q><small>Outlet · Year</small><div class="play"><i>▶</i> Audio or video link</div></div>
+    <div class="int"><q>“[Pull-quote about gospel goes here.]”</q><small>Outlet · Year</small><div class="play"><i>▶</i> Audio or video link</div></div>
+    <div class="int"><q>“[Pull-quote about activism goes here.]”</q><small>Outlet · Year</small><div class="play"><i>▶</i> Audio or video link</div></div>
+  </div>
+</section>
+
+<section id="archive" class="rv">
+  <div class="eyebrow">From the drawers</div>
+  <h3>The <span class="shimmer">archive</span></h3>
+  <p class="lede">Flyers, set lists, programs, letters, press clippings. Each piece gets a card.</p>
+  <div class="archive">
+    <div class="item"><small>Poster</small><em>Show flyer</em><p>Venue · date</p></div>
+    <div class="item"><small>Set list</small><em>Handwritten</em><p>Night · city</p></div>
+    <div class="item"><small>Program</small><em>Church service</em><p>Year · congregation</p></div>
+    <div class="item"><small>Press</small><em>Clipping</em><p>Publication · year</p></div>
+    <div class="item"><small>Letter</small><em>Correspondence</em><p>From · year</p></div>
+  </div>
+</section>
+
+<div class="big rv"><p class="shimmer">Soul is bigger than a genre. It is how you show up.</p></div>
+</main>
+<footer>Ron Paris · Soul · Gospel · Activism</footer>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+}));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
