@@ -25,7 +25,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk'
  -webkit-mask-image:linear-gradient(115deg,transparent 30%,#000 50%,transparent 70%);mask-image:linear-gradient(115deg,transparent 30%,#000 50%,transparent 70%);
  -webkit-mask-size:250% 100%;mask-size:250% 100%;animation:sweep 7s linear infinite}
 @keyframes sweep{from{-webkit-mask-position:120% 0;mask-position:120% 0}to{-webkit-mask-position:-120% 0;mask-position:-120% 0}}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 10% 100%,color-mix(in srgb,var(--violet) 32%,transparent),transparent 48%),radial-gradient(circle at 92% 88%,color-mix(in srgb,var(--pink) 26%,transparent),transparent 48%)}
 main,nav,footer{position:relative;z-index:1}
 nav{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,5vw,56px);font-size:.8rem;letter-spacing:.22em;text-transform:uppercase}
 nav b{font-family:Fraunces,serif;font-style:italic;font-weight:600;letter-spacing:.02em;font-size:1.25rem;text-transform:none}
